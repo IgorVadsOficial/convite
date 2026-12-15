@@ -72,6 +72,16 @@
   .flutuante { bottom: -50px; z-index: 1; animation: subir linear infinite; }
   .confete { top: -40px; z-index: 5; animation: cair linear forwards; }
 
+  /* Telas baixas, como celular deitado */
+  @media (max-height: 500px) {
+    body { padding: 10px; }
+    .cartao { padding: 12px 20px 22px; }
+    .emoji { font-size: 2.8rem; margin-bottom: 0; }
+    h1 { font-size: 1.8rem; }
+    .sub { margin: 0 0 14px; }
+    #resposta p { font-size: 1.1rem; margin-top: 8px; }
+  }
+
   @keyframes fundo { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
   @keyframes entrar { from { opacity: 0; transform: scale(.7) translateY(40px); } }
   @keyframes bater { 0%,100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.1); } }
