@@ -1,218 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quer sair comigo?</title>
-<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: linear-gradient(-45deg, #ff9a9e, #fecfef, #ffc3a0, #d4a5ff);
-    background-size: 400% 400%;
-    animation: fundo 14s ease infinite;
-    font-family: "Quicksand", "Segoe UI", system-ui, sans-serif;
-    text-align: center;
-    overflow: hidden;
-  }
-  .cartao {
-    position: relative;
-    z-index: 2;
-    width: min(100%, 440px);
-    padding: 44px 24px 40px;
-    background: rgba(255,255,255,.6);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 2px solid rgba(255,255,255,.8);
-    border-radius: 36px;
-    box-shadow: 0 24px 60px rgba(160,40,100,.25);
-    animation: entrar .7s cubic-bezier(.2,1.4,.4,1);
-  }
-  .emoji { font-size: 5.5rem; line-height: 1.2; margin-bottom: 10px; animation: bater 1.2s ease-in-out infinite; }
-  h1 {
-    font-family: "Pacifico", cursive;
-    font-weight: 400;
-    font-size: clamp(2rem, 9vw, 2.9rem);
-    line-height: 1.4;
-    color: #c2185b;
-    text-shadow: 0 3px 0 #fff;
-  }
-  .sub { color: #8a3b62; font-size: 1.05rem; font-weight: 500; margin: 8px 0 32px; min-height: 3.2em; display: flex; align-items: center; justify-content: center; }
-  .botoes { display: flex; gap: 20px; justify-content: center; align-items: center; min-height: 60px; }
-  button {
-    font: 700 1.2rem "Quicksand", "Segoe UI", system-ui, sans-serif;
-    padding: 15px 42px;
-    border: none;
-    border-radius: 50px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  #sim {
-    color: #fff;
-    background: linear-gradient(135deg, #ff5f8f, #e0245e);
-    position: relative;
-    z-index: 3;
-    transform: scale(var(--escala, 1));
-    animation: brilho 1.6s infinite;
-    transition: transform .35s cubic-bezier(.2,1.5,.4,1);
-  }
-  #sim:hover { transform: scale(var(--escala, 1)) rotate(-2deg); }
-  #nao { color: #8a3b62; background: #fff; box-shadow: 0 6px 16px rgba(120,40,90,.18); touch-action: none; }
-  #nao.fugindo { position: fixed; z-index: 10; transition: left .25s cubic-bezier(.2,1.3,.5,1), top .25s cubic-bezier(.2,1.3,.5,1); }
-  #resposta p { color: #8a3b62; font-size: 1.3rem; font-weight: 700; margin-top: 14px; line-height: 1.5; }
-  .escondido { display: none !important; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quer sair comigo?</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="shortcut icon" href="medias/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <main id="pergunta" class="cartao">
+      <div class="emoji">💌</div>
+      <h1>Quer sair comigo?</h1>
+      <p class="sub" id="frase" aria-live="polite">Pensa com carinho... 👉👈</p>
+      <div class="botoes">
+        <button id="sim" type="button">Sim 💖</button>
+        <button id="nao" type="button" tabindex="-1">Não 🙈</button>
+      </div>
+    </main>
 
-  .flutuante, .confete { position: fixed; pointer-events: none; }
-  .flutuante { bottom: -50px; z-index: 1; animation: subir linear infinite; }
-  .confete { top: -40px; z-index: 5; animation: cair linear forwards; }
+    <main id="resposta" class="cartao escondido" aria-live="polite">
+      <div class="emoji">🥰</div>
+      <h1>Eeba!</h1>
+      <p>Vamos combinar os detalhes do nosso date.</p>
+    </main>
 
-  /* Telas baixas, como celular deitado */
-  @media (max-height: 500px) {
-    body { padding: 10px; }
-    .cartao { padding: 12px 20px 22px; }
-    .emoji { font-size: 2.8rem; margin-bottom: 0; }
-    h1 { font-size: 1.8rem; }
-    .sub { margin: 0 0 14px; }
-    #resposta p { font-size: 1.1rem; margin-top: 8px; }
-  }
-
-  @keyframes fundo { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-  @keyframes entrar { from { opacity: 0; transform: scale(.7) translateY(40px); } }
-  @keyframes bater { 0%,100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.1); } }
-  @keyframes brilho { 0% { box-shadow: 0 0 0 0 rgba(224,36,94,.55); } 100% { box-shadow: 0 0 0 18px rgba(224,36,94,0); } }
-  @keyframes subir { to { transform: translateY(-115vh) rotate(360deg); } }
-  @keyframes cair { to { transform: translateY(115vh) rotate(720deg); } }
-</style>
-</head>
-<body>
-
-  <main id="pergunta" class="cartao">
-    <div class="emoji">💌</div>
-    <h1>Quer sair comigo?</h1>
-    <p class="sub" id="frase" aria-live="polite">Pensa com carinho... 👉👈</p>
-    <div class="botoes">
-      <button id="sim" type="button">Sim 💖</button>
-      <button id="nao" type="button" tabindex="-1">Não 🙈</button>
-    </div>
-  </main>
-
-  <main id="resposta" class="cartao escondido" aria-live="polite">
-    <div class="emoji">🥰</div>
-    <h1>Eeba!</h1>
-    <p>Vamos combinar os detalhes do nosso date.</p>
-  </main>
-
-<script>
-  const sim = document.getElementById("sim");
-  const nao = document.getElementById("nao");
-  const sortear = (min, max) => min + Math.random() * (max - min);
-  const escolher = lista => lista[Math.floor(Math.random() * lista.length)];
-
-  function criar(classe, simbolo, duracao, atraso) {
-    const el = document.createElement("span");
-    el.className = classe;
-    el.textContent = simbolo;
-    el.setAttribute("aria-hidden", "true");
-    el.style.left = sortear(0, 95) + "vw";
-    el.style.fontSize = sortear(14, 34) + "px";
-    el.style.animationDuration = duracao + "s";
-    el.style.animationDelay = atraso + "s";
-    document.body.appendChild(el);
-    return el;
-  }
-
-  // Corações subindo no fundo
-  for (let i = 0; i < 22; i++) {
-    criar("flutuante", escolher(["💗", "💕", "🌸", "✨"]), sortear(7, 15), sortear(-15, 0));
-  }
-
-  const frases = [
-    "Ei, volta aqui! 😳",
-    "Errou o botão, né? 🤭",
-    "Tem certeza disso? 🥺",
-    "O \"Sim\" tá bem ali ó 👉",
-    "Vai ter comida boa... 🍕",
-    "E sobremesa também! 🍨",
-    "Eu deixo você escolher o filme 🎬",
-    "Assim você me magoa 💔",
-    "Esse botão tá com defeito 🙈",
-    "Desiste, ele é mais rápido 🏃💨",
-    "Só um encontrinho, vai? 🌹",
-    "Aceita logo, vai! 💕"
-  ];
-  let fugas = 0;
-  let ultimaFuga = 0;
-
-  function fugir(evento) {
-    if (evento) evento.preventDefault();
-    // um toque dispara vários eventos: conta só uma fuga por vez
-    if (Date.now() - ultimaFuga < 250) return;
-    ultimaFuga = Date.now();
-
-    // Na primeira fuga, o botão passa a flutuar pela tela
-    if (!nao.classList.contains("fugindo")) {
-      const r = nao.getBoundingClientRect();
-      document.body.appendChild(nao);
-      nao.classList.add("fugindo");
-      nao.style.left = r.left + "px";
-      nao.style.top = r.top + "px";
-      nao.offsetWidth; // aplica a posição inicial antes de animar
-    }
-
-    // Troca a frase a cada fuga (quando acabam, recomeça)
-    document.getElementById("frase").textContent = frases[fugas % frases.length];
-    fugas++;
-
-    // O "Sim" cresce um pouco a cada fuga, até no máximo 1,6x
-    const escala = Math.min(1 + fugas * 0.08, 1.6);
-    sim.style.setProperty("--escala", escala);
-
-    const margem = 10;
-    const maxX = window.innerWidth - nao.offsetWidth - margem;
-    const maxY = window.innerHeight - nao.offsetHeight - margem;
-    // Área que o "Sim" vai ocupar depois de crescer
-    const caixa = sim.getBoundingClientRect();
-    const cx = caixa.left + caixa.width / 2, cy = caixa.top + caixa.height / 2;
-    const meiaL = sim.offsetWidth * escala / 2, meiaA = sim.offsetHeight * escala / 2;
-    const s = { left: cx - meiaL, right: cx + meiaL, top: cy - meiaA, bottom: cy + meiaA };
-    const atual = nao.getBoundingClientRect();
-    let x, y, tentativas = 0, ruim;
-
-    // Sorteia um lugar longe do dedo/mouse e que não cubra o "Sim"
-    do {
-      x = sortear(margem, maxX);
-      y = sortear(margem, maxY);
-      const cobreSim = x < s.right + 10 && x + nao.offsetWidth > s.left - 10 &&
-                       y < s.bottom + 10 && y + nao.offsetHeight > s.top - 10;
-      const muitoPerto = Math.hypot(x - atual.left, y - atual.top) < 120;
-      ruim = cobreSim || muitoPerto;
-    } while (ruim && ++tentativas < 100);
-
-    nao.style.left = x + "px";
-    nao.style.top = y + "px";
-  }
-
-  nao.addEventListener("pointerenter", fugir);  // mouse chegando perto
-  nao.addEventListener("pointerdown", fugir);   // toque no celular
-  nao.addEventListener("click", fugir);         // garantia extra
-
-  sim.addEventListener("click", () => {
-    document.getElementById("pergunta").classList.add("escondido");
-    nao.classList.add("escondido");
-    document.getElementById("resposta").classList.remove("escondido");
-
-    // Chuva de confete
-    for (let i = 0; i < 90; i++) {
-      const c = criar("confete", escolher(["🎉", "💖", "💘", "✨", "🌹"]), sortear(2.5, 5), sortear(0, 2));
-      c.addEventListener("animationend", () => c.remove());
-    }
-  });
-</script>
-</body>
+    <script src="js/script.js" defer></script>
+  </body>
 </html>
